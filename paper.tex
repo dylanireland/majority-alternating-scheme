@@ -173,12 +173,12 @@ every element of height at least $p$ lies in less than half of them.
   \draw (c)--(e);
   \draw (d)--(f);
   \draw (e)--(f);
-  \node at (-0.7,0) {$7$};
-  \node at (2.7,0) {$7$};
-  \node at (1.7,1) {$5$};
-  \node at (-0.7,2) {$3$};
-  \node at (2.7,2) {$3$};
-  \node at (1.7,3) {$1$};
+  \node at (-0.7,0) {\scriptsize(7)};
+  \node at (2.7,0) {\scriptsize(7)};
+  \node at (1.7,1) {\scriptsize(5)};
+  \node at (-0.7,2) {\scriptsize(3)};
+  \node at (2.7,2) {\scriptsize(3)};
+  \node at (1.7,3) {\scriptsize(1)};
   \begin{scope}[xshift=6.2cm]
   \draw[dashed] (-0.6,1)--(4.6,1);
   \draw[dashed] (-0.6,2)--(4.6,2);
@@ -194,7 +194,7 @@ every element of height at least $p$ lies in less than half of them.
   \foreach \x/\y in {1/-1,3/-1,0/4,2/4,4/4} {\node[w] at (\x,\y) {};}
   \end{scope}
 \end{tikzpicture}
-\caption{Left: the heap for $n=4$ and $p=2$. Every element is given by its pair $a,b$, and the number next to it says how many
+\caption{Left: the heap for $n=4$ and $p=2$. Every element is given by its pair $a,b$, and the number in parentheses says how many
 of the nine order ideals contain it. Right: the heap for $n=6$ and $p=2$ (black). With the upper white row it is symmetric about
 the height $p$, with the lower one about the height $p-1$.}
 \label{fig:heaps}
