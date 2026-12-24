@@ -1,0 +1,457 @@
+% The majority relation of Fishburn's alternating scheme: proof of a conjecture of Reiner and Tenner. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The majority relation of Fishburn's alternating scheme: proof of a conjecture of Reiner and Tenner}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\codd}{c_{\mathrm{odd}}}
+\newcommand{\ceven}{c_{\mathrm{even}}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[The majority relation of Fishburn's alternating scheme]{The majority relation of Fishburn's alternating scheme: proof of a conjecture of Reiner and Tenner}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{06A07, 91B12, 05A05, 05A20}
+\keywords{Condorcet domain, majority relation, alternating scheme, heap, order ideal, Harris-Kleitman inequality}
+
+\begin{document}
+
+\begin{abstract}
+A Condorcet domain is a set of rankings of candidates for which majority voting produces no cycles if all voters
+choose their rankings from the set. Reiner and Tenner asked for the majority relation when every ranking in the
+domain gets one vote. For the domains that belong to the words $(c_{\mathrm{odd}}c_{\mathrm{even}})^p$ with $p\le n/2$,
+where $c_{\mathrm{odd}}$ and $c_{\mathrm{even}}$ are the products of the adjacent transpositions in $S_n$ with odd and
+with even index, they conjectured in 2025 that there are no ties and that the majority relation is the ranking given by
+the first half of the word. The case $p=n/2$ is Fishburn's alternating scheme for even $n$. We prove the conjecture for
+all $n\ge3$. For $n=2$ there is a tie. In the alternating scheme for even $n\ge4$ the majority puts all even candidates
+before all odd ones. The heap of the word, a poset, becomes symmetric if elements are added at the top, and also if
+elements are added at the bottom. The symmetry gives ties, and the Harris-Kleitman inequality shows how a tie is broken
+when the added elements are removed again. We also find a formula for the whole tally. It counts walks on a path with
+$2p+2$ vertices and leads to a second proof, which is elementary.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection*{Voting and Condorcet domains}
+
+Every voter ranks the candidates $1,2,\dots,n$. We write a ranking as a word $w_1w_2\cdots w_n$ with the first choice
+first. The \emph{majority relation} compares two candidates at a time: $a\prec b$ means that more than half of the voters
+put $a$ before $b$. If exactly half of them do so, there is a \emph{tie} between $a$ and $b$. The majority relation can
+have cycles. If three voters have the rankings $123$, $231$ and $312$, then $1\prec2\prec3\prec1$, each time with two
+votes against one. This is Condorcet's paradox.
+
+A \emph{Condorcet domain} is a set of rankings without the pattern behind the paradox: there are no three candidates
+$a,b,c$ that stand in the order $abc$ in one ranking of the set, in the order $bca$ in a second one, and in the order
+$cab$ in a third one. If all votes come from such a set, then the majority relation has no cycles, no matter how many
+voters choose each of the rankings \cite{PS}. Fishburn \cite{Fishburn} found large Condorcet domains with a simple rule.
+His \emph{alternating scheme} consists of all rankings of $1,\dots,n$ such that for all $i<j<k$ the candidate $j$ is not
+the last of the three if $j$ is even, and not the first of the three if $j$ is odd. (If one exchanges first and last in
+this rule, all rankings are read backwards.) For $n\le7$ no Condorcet domain is larger \cite{AE}. For $n=4$ the
+alternating scheme consists of the nine rankings
+\begin{equation}\label{eq:nine}
+  1234,\ 2134,\ 1243,\ 2143,\ 2413,\ 4213,\ 2431,\ 4231,\ 4321 .
+\end{equation}
+Suppose that each of them gets one vote. Then $2$ wins against $1$ by $7$ votes to $2$, against $3$ by $8$ to $1$, and against $4$ by
+$6$ to $3$. Candidate $4$ wins against $1$ by $5$ to $4$ and against $3$ by $7$ to $2$, and $1$ wins against $3$ by $6$ to $3$. So there
+are no ties, and the majority relation is itself a ranking, namely $2413$. Which ranking is it for larger $n$?
+
+\subsection*{The conjecture}
+
+Reiner and Tenner \cite{RT} studied this question for Condorcet domains of tiling type \cite{DKK}. Such a domain is
+described by a word. For $1\le k\le n-1$ let the letter $s_k$ stand for the exchange of the entries in the positions $k$
+and $k+1$ of a ranking. We read a word in these letters from left to right and apply it to the ranking $12\cdots n$. If
+$|j-k|\ge2$ and the letters $s_j$ and $s_k$ are neighbors in a word, then they can change places, and the result remains the
+same. All words that arise from a given word by such changes form its \emph{commutation class}. The domain of the word
+consists of all rankings that we get if we read the first letters, possibly none or all, of a word in the commutation
+class.
+
+Let $\codd=s_1s_3s_5\cdots$ and $\ceven=s_2s_4s_6\cdots$ be the products of all letters with odd and with even index. We
+consider the word
+\begin{equation}\label{eq:word}
+  (\codd\ceven)^p=\codd\,\ceven\,\codd\,\ceven\,\cdots\,\codd\,\ceven\qquad(2p\text{ factors}),\qquad1\le p\le n/2,
+\end{equation}
+and denote its domain by $D_{n,p}$. The condition $p\le n/2$ makes sure that the word is reduced, which means that no two
+candidates are exchanged twice, and then $D_{n,p}$ is a Condorcet domain \cite[Sections 1 and 4.3]{RT}. If $n$ is even
+and $p=n/2$, it is the alternating scheme \cite{GR}, \cite[Section 4.3]{RT}. For example, the word for $n=4$ and $p=2$ is
+$s_1s_3s_2s_1s_3s_2$. If we read it letter by letter, we get $1234$, $2134$, $2143$, $2413$, $4213$, $4231$, $4321$. The
+other two rankings in \eqref{eq:nine} come from the word $s_3s_1s_2s_3s_1s_2$ in its commutation class.
+
+\begin{conjecture}[Reiner and Tenner {\cite[Conjecture 4.5]{RT}}]\label{conj}
+Let $1\le p\le n/2$, and let every ranking in $D_{n,p}$ have one vote. Then the majority relation is the ranking $u$ that
+is given by the first $p$ of the $2p$ factors in \eqref{eq:word}: we have $a\prec b$ if and only if $a$ stands before $b$ in
+$u$.
+\end{conjecture}
+
+In particular, there should be no ties. In the example $u$ is given by $\codd\ceven=s_1s_3s_2$, so $u=2413$. The conjecture
+was based on experiments. For the words $(\codd\ceven)^p\codd$ with an odd number of factors, which include the
+alternating scheme for odd $n$, Reiner and Tenner determined the majority relation \cite[Proposition 4.4]{RT}. There the
+pairs that are exchanged by the factor in the middle are ties. The proof uses that such a word remains the same if it is
+read backwards. A word that begins with $\codd$ and ends with $\ceven$ does not have this symmetry. Reiner and Tenner
+suspected that one could settle the conjecture by computing the whole tally. We have not found a proof in the literature.
+
+\subsection*{Results}
+
+\begin{theorem}\label{thm:main}
+Conjecture~\ref{conj} is true for all $n\ge3$ and all $p$ with $1\le p\le n/2$.
+\end{theorem}
+
+For $n=2$ and $p=1$, a case that is not excluded in \cite{RT}, the domain is $\{12,21\}$, and there is a tie between the two
+candidates. This is the only exception.
+
+\begin{corollary}\label{cor:scheme}
+Let $n\ge4$ be even, and let every ranking in the alternating scheme have one vote. Then the majority relation is the ranking in
+which all even candidates $j$ come first, by increasing distance $\bigl|j-\frac{n+1}2\bigr|$ from the middle, and then all odd ones, by
+decreasing distance from the middle.
+\end{corollary}
+
+For example, the majority relation is $426153$ for $n=6$ and $46281735$ for $n=8$.
+
+The proof of Theorem~\ref{thm:main} in Section~\ref{sec:proof} works with the order ideals of a partially ordered set, the heap of the
+word, which we recall from \cite{RT} in Section~\ref{sec:heap}. Section~\ref{sec:tally} contains the whole tally and a second, elementary
+proof, and Section~\ref{sec:other} is about other heaps.
+
+\section{The heap of the word}\label{sec:heap}
+
+Let $n\ge3$ and $1\le p\le n/2$. We number the factors in \eqref{eq:word} from $0$ to $2p-1$ and write $(k,t)$ for the letter
+$s_k$ in the factor with the number $t$. We call $t$ the \emph{height} of this letter. The factors with even numbers are $\codd$, so
+the letters form the set $P$ of all pairs $(k,t)$ with $1\le k\le n-1$ and $0\le t\le2p-1$ for which $k+t$ is odd. Let
+\begin{equation}\label{eq:order}
+  (k,t)\le(k',t')\quad\text{if and only if}\quad|k-k'|\le t'-t .
+\end{equation}
+This is a partial order on $P$. It is generated by the relations $(k,t)<(k+1,t+1)$ and $(k,t)<(k-1,t+1)$. For if
+$|k-k'|\le t'-t$, then these two numbers have the same parity, and one can go from $k$ to $k'$ in $t'-t$ steps of length $1$
+without leaving the set $\{1,\dots,n-1\}$, because this set has at least two elements. Two letters $(k,t)$ and $(k',t')$ with
+$|k-k'|\le1$ and $t<t'$ can never change places, so $(k,t)$ always stands before $(k',t')$. These relations generate the same
+partial order \eqref{eq:order}. In other words, $P$ is the \emph{heap} of the word \cite[Section 1]{RT}.
+
+An \emph{order ideal} of a finite partially ordered set (poset) is a subset, possibly empty, that contains with every
+element all smaller ones. We need the following facts \cite[Propositions 2.1 and 2.3]{RT}. If we read the first letters of a
+word in the commutation class, then these letters form an order ideal of $P$, and the ranking that we get depends only on
+this order ideal. In this way the rankings in $D_{n,p}$ correspond one to one to the order ideals of $P$. Every letter
+$(k,t)$ exchanges two candidates $a<b$ that stand in the order $ab$ before. They are the same two candidates in all words of
+the commutation class, and we say that $(k,t)$ \emph{belongs} to the pair $a,b$. In a ranking in $D_{n,p}$ the candidate $b$
+stands before $a$ if and only if a letter in the corresponding order ideal belongs to the pair $a,b$.
+
+The ranking $u$ in Conjecture~\ref{conj} corresponds to the order ideal of all letters of height at most $p-1$. So
+Theorem~\ref{thm:main} is the case $p\le n/2$ of the following statement, in which $P$ is defined as above for all $n\ge3$ and
+$p\ge1$. Figure~\ref{fig:heaps} shows two examples.
+
+\begin{proposition}\label{prop:heap}
+Let $n\ge3$ and $p\ge1$. Every element of $P$ of height at most $p-1$ lies in more than half of the order ideals of $P$, and
+every element of height at least $p$ lies in less than half of them.
+\end{proposition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.7,v/.style={circle,fill,inner sep=1.5pt},w/.style={circle,draw,fill=white,inner sep=1.5pt}]
+  \node (a) at (0,0) {$12$};
+  \node (b) at (2,0) {$34$};
+  \node (c) at (1,1) {$14$};
+  \node (d) at (0,2) {$24$};
+  \node (e) at (2,2) {$13$};
+  \node (f) at (1,3) {$23$};
+  \draw (a)--(c);
+  \draw (b)--(c);
+  \draw (c)--(d);
+  \draw (c)--(e);
+  \draw (d)--(f);
+  \draw (e)--(f);
+  \node at (-0.7,0) {$7$};
+  \node at (2.7,0) {$7$};
+  \node at (1.7,1) {$5$};
+  \node at (-0.7,2) {$3$};
+  \node at (2.7,2) {$3$};
+  \node at (1.7,3) {$1$};
+  \begin{scope}[xshift=6.2cm]
+  \draw[dashed] (-0.6,1)--(4.6,1);
+  \draw[dashed] (-0.6,2)--(4.6,2);
+  \node[right] at (4.7,1) {height $p-1$};
+  \node[right] at (4.7,2) {height $p$};
+  \draw (0,0)--(1,1)--(0,2)--(1,3);
+  \draw (2,0)--(1,1)--(2,2)--(1,3);
+  \draw (2,0)--(3,1)--(2,2)--(3,3);
+  \draw (4,0)--(3,1)--(4,2)--(3,3);
+  \draw[dotted] (0,0)--(1,-1)--(2,0)--(3,-1)--(4,0);
+  \draw[dotted] (0,4)--(1,3)--(2,4)--(3,3)--(4,4);
+  \foreach \x/\y in {0/0,2/0,4/0,1/1,3/1,0/2,2/2,4/2,1/3,3/3} {\node[v] at (\x,\y) {};}
+  \foreach \x/\y in {1/-1,3/-1,0/4,2/4,4/4} {\node[w] at (\x,\y) {};}
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the heap for $n=4$ and $p=2$. Every element is given by its pair $a,b$, and the number next to it says how many
+of the nine order ideals contain it. Right: the heap for $n=6$ and $p=2$ (black). With the upper white row it is symmetric about
+the height $p$, with the lower one about the height $p-1$.}
+\label{fig:heaps}
+\end{figure}
+
+\begin{proof}[Proof of Corollary~\ref{cor:scheme} from Theorem~\ref{thm:main}]
+The first factor exchanges the entries in the positions $1,2$ and $3,4$ and so on up to $n-1,n$, the second one those in $2,3$ and
+$4,5$ and so on up to $n-2,n-1$, and then this repeats. So an even candidate $j$ moves one position to the left with every factor until
+it reaches the position $1$ after $j-1$ factors. It stays there for one factor and then moves one position to the right with every
+factor. After $p=n/2$ factors it is at the position $j-p$ if $j>p$, and at the position $p-j+1$ if $j\le p$. In both cases this is
+$\bigl|j-\frac{n+1}2\bigr|+\frac12\le p$. If we replace every candidate $j$ by $n+1-j$ and every position $i$ by $n+1-i$, then the ranking
+$12\cdots n$ and all factors remain the same, because $n$ is even. So an odd candidate $j$ is at the position
+$n+\frac12-\bigl|j-\frac{n+1}2\bigr|>p$.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+For a finite poset $Q$ and $x\in Q$ let the \emph{share} $\pi_Q(x)$ be the number of order ideals of $Q$ that contain $x$,
+divided by the number of all order ideals of $Q$. If $x\le y$, then every order ideal that contains $y$ contains $x$, and
+therefore $\pi_Q(y)\le\pi_Q(x)$. The first lemma is a special case of \cite[Lemma 3.3]{RT}.
+
+\begin{lemma}\label{lem:tie}
+Let $r$ be a map from a finite poset $Q$ onto itself that reverses the order: $x\le y$ if and only if $r(y)\le r(x)$. If
+$r(x)=x$, then $\pi_Q(x)=\frac12$.
+\end{lemma}
+
+\begin{proof}
+For an order ideal $I$ the set $r(I)$ contains with every element all larger ones. So $I'=Q\setminus r(I)$ is an order ideal.
+The map $I\mapsto I'$ is injective, so it is a permutation of the set of all order ideals. Since $r(x)=x$, the order ideal $I'$
+contains $x$ if and only if $I$ does not contain $x$.
+\end{proof}
+
+\begin{lemma}\label{lem:direction}
+Let $x$ and $z$ be two different elements of a finite poset $Q$.
+\begin{enumerate}
+\item[(a)] If $z$ is a maximal element of $Q$, then $\pi_Q(x)\ge\pi_{Q\setminus\{z\}}(x)$, with strict inequality if $x<z$.
+\item[(b)] If $z$ is a minimal element of $Q$, then $\pi_Q(x)\le\pi_{Q\setminus\{z\}}(x)$, with strict inequality if $z<x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $L$ be the set of all order ideals of $Q\setminus\{z\}$, and let $B$ be the set of all elements below $z$. The order
+ideals of $Q$ are the sets $I\in L$ and the sets $I\cup\{z\}$ with $I\in L$ and $B\subseteq I$. Let $N_x$, $N_B$ and $N_{xB}$
+be the numbers of those $I\in L$ that contain $x$, that contain $B$, and that contain both. Then
+\[
+  \pi_Q(x)=\frac{N_x+N_{xB}}{|L|+N_B},\qquad\pi_{Q\setminus\{z\}}(x)=\frac{N_x}{|L|}.
+\]
+With any two sets, $L$ contains their union and their intersection. So $L$ is a distributive lattice. If a set in $L$ contains
+$x$, or if it contains $B$, then so do all larger sets in $L$. The inequality of Harris \cite{Harris} and Kleitman
+\cite{Kleitman}, in the form of Fortuin, Kasteleyn and Ginibre \cite{FKG} for finite distributive lattices, says that two such
+properties are positively correlated:
+\begin{equation}\label{eq:HK}
+  |L|\,N_{xB}\ge N_x\,N_B .
+\end{equation}
+Hence $|L|(N_x+N_{xB})\ge N_x(|L|+N_B)$, and this is the claim. If $x<z$, then $x\in B$, so $N_{xB}=N_B$. Moreover $N_B>0$,
+because $Q\setminus\{z\}$ itself is in $L$, and $N_x<|L|$, because the empty set is in $L$. So in this case \eqref{eq:HK} is
+strict, and so is the claim.
+
+(b) The complements of the order ideals of $Q$ are the order ideals of the poset $Q^*$ with the reversed order. So
+$\pi_{Q^*}(x)=1-\pi_Q(x)$, and the same holds for $Q\setminus\{z\}$. Since $z$ is maximal in $Q^*$, the claim follows from (a).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:heap}]
+For integers $a\le b$ let $Z[a,b]$ be the poset of all pairs $(k,t)$ with $1\le k\le n-1$, $a\le t\le b$ and $k+t$ odd, with the
+order \eqref{eq:order}. So $P=Z[0,2p-1]$. Since $n\ge3$, for every $k$ in $\{1,\dots,n-1\}$ at least one of the numbers $k-1$
+and $k+1$ is in this set, too.
+
+\emph{Height at least $p$.} First let $x=(k,p)\in P$. The map $(l,t)\mapsto(l,2p-t)$ reverses the order of $Z[0,2p]$ and fixes
+$x$. So $x$ has the share $\frac12$ in $Z[0,2p]$ by Lemma~\ref{lem:tie}. We get $P$ from $Z[0,2p]$ if we remove the elements of
+height $2p$ one after the other. All of them are maximal, so by Lemma~\ref{lem:direction}(a) the share of $x$ never grows, and it
+becomes smaller when an element larger than $x$ is removed. There is such an element, namely $(k,2p)$ if $p$ is even, and
+$(k-1,2p)$ or $(k+1,2p)$ if $p$ is odd. Hence $\pi_P(x)<\frac12$. Now let $y=(l,t)\in P$ with $t>p$. There is an $x=(k,p)\in P$
+with $x<y$: we can take $k=l$ if $t-p$ is even, and $k=l-1$ or $k=l+1$ if $t-p$ is odd. So $\pi_P(y)\le\pi_P(x)<\frac12$.
+
+\emph{Height at most $p-1$.} First let $x=(k,p-1)\in P$. The map $(l,t)\mapsto(l,2p-2-t)$ reverses the order of $Z[-1,2p-1]$ and
+fixes $x$, so $x$ has the share $\frac12$ in $Z[-1,2p-1]$. We get $P$ if we remove the elements of height $-1$, which are minimal, one
+after the other. By Lemma~\ref{lem:direction}(b) the share of $x$ never becomes smaller, and it grows when an element smaller than $x$
+is removed. There is such an element, namely $(k,-1)$ if $p$ is even, and $(k-1,-1)$ or $(k+1,-1)$ if $p$ is odd. Hence
+$\pi_P(x)>\frac12$. For $y=(l,t)\in P$ with $t<p-1$ there is again an $x=(k,p-1)\in P$ with $y<x$, and
+$\pi_P(y)\ge\pi_P(x)>\frac12$.
+\end{proof}
+
+This proves Theorem~\ref{thm:main}.
+
+\section{The whole tally}\label{sec:tally}
+
+Let $n\ge3$ and $p\ge1$. We consider walks on the path with the vertices $0,1,\dots,2p+1$, in which $h$ and $h+1$ are neighbors.
+Let $W(m,h)$ be the number of walks with $m$ steps that start at $h$. So $W(0,h)=1$ and
+\begin{equation}\label{eq:walks}
+  W(m+1,h)=W(m,h-1)+W(m,h+1),\qquad\text{where}\quad W(m,-1)=W(m,2p+2)=0.
+\end{equation}
+
+\begin{theorem}\label{thm:tally}
+Let $n\ge3$ and $1\le p\le n/2$. The number of rankings in $D_{n,p}$ is $\frac12\sum_{h=0}^{2p+1}W(n-2,h)$. Let $(k,t)\in P$. Read
+the first $t$ factors in \eqref{eq:word}, and let $a$ and $b$ be the candidates that are then in the positions $k$ and $k+1$.
+Then $a<b$, and the number of rankings in $D_{n,p}$ in which $b$ stands before $a$ is
+\begin{equation}\label{eq:tally}
+  \sum_hW(k-1,h)\,W(n-1-k,h),
+\end{equation}
+where $h$ runs through the numbers $t+2,t+4,t+6,\dots$ that are at most $2p+1$. All other pairs $a<b$ stand in the order $ab$ in
+all rankings in $D_{n,p}$.
+\end{theorem}
+
+\begin{proof}
+We count the order ideals of $P$ for any $p\ge1$. Let $I$ be an order ideal. For $1\le k\le n-1$ let $H(k)$ be the smallest number
+$h\ge0$ such that $k+h$ is odd and $(k,h)\notin I$. Since $(k,t-2)<(k,t)$, an element $(k,t)$ of $P$ lies in $I$ if and only if
+$t<H(k)$. So $I$ is determined by the function $H$. We have $0\le H(k)\le2p+1$, and $k+H(k)$ is odd.
+
+Conversely, let $H$ be any function on $\{1,\dots,n-1\}$ with these two properties, and let $I$ be the set of all $(k,t)\in P$ with
+$t<H(k)$. Since \eqref{eq:order} is generated by the relations between elements whose first numbers and whose heights differ by $1$,
+the set $I$ is an order ideal if and only if $(l,t-1)\in I$ for all $(k,t)\in I$ with $t\ge1$ and all $l\in\{k-1,k+1\}$ with
+$1\le l\le n-1$. For given $k$ the largest height in $I$ is $H(k)-2$, so this means that $H(k)-3<H(l)$ if $H(k)\ge3$. Since $H(k)$ and
+$H(l)$ have different parities, this is the same as $H(l)\ge H(k)-1$. If $H(k)\le2$, then there is no condition, and
+$H(l)\ge H(k)-1$ is true because of the parities. So $I$ is an order ideal if and only if $|H(k)-H(k+1)|=1$ for $1\le k\le n-2$.
+
+Thus the order ideals of $P$ correspond one to one to the walks $H(1),H(2),\dots,H(n-1)$ with $n-2$ steps that start at an even
+vertex $H(1)$. The reflection $h\mapsto2p+1-h$ exchanges even and odd vertices, so these are half of all walks with $n-2$ steps. This
+gives the number of order ideals.
+
+The element $(k,t)$ lies in $I$ if and only if $H(k)>t$. Let $h>t$ be a vertex such that $h-t$ is even. A walk with $H(k)=h$
+consists of a walk with $k-1$ steps from $h$ to $H(1)$, read backwards, and a walk with $n-1-k$ steps from $h$ to $H(n-1)$. Since
+$k+h$ is odd, $H(1)$ is even. So there are $W(k-1,h)W(n-1-k,h)$ such walks, and \eqref{eq:tally} is the number of order ideals that
+contain $(k,t)$. By Section~\ref{sec:heap} this is the number of rankings with $b$ before $a$ for the pair $a<b$ that belongs to
+$(k,t)$. This is the pair in the theorem, because the other letters in the factor of $(k,t)$ do not touch the positions $k$ and $k+1$.
+\end{proof}
+
+For $n=4$ and $p=2$ the numbers $W(1,h)$ are $1,2,2,2,2,1$, and the numbers $W(2,h)$ are $2,3,4,4,3,2$ with the sum $18$. This gives
+$9$ rankings. The letter $(2,1)$ belongs to the pair $1,4$, and $4$ stands before $1$ in $W(1,3)^2+W(1,5)^2=5$ of them, as in the
+introduction. For even $n$ and $p=n/2$ Galambos and Reiner \cite{GR} proved that there are
+$2^{n-3}(n+3)-\frac{2n-3}2\binom{n-2}{n/2-1}$ rankings. Labb\'e and Lange \cite[Sections 2.3 and 2.4]{LL} gave another proof of this
+formula by counting paths. Our walks are another form of these paths.
+
+\subsection*{A second proof}
+
+This proof of Proposition~\ref{prop:heap} uses only the walks. We need three properties of the numbers $W(m,h)$: (a) $W(m,h)=W(m,2p+1-h)$ for $0\le h\le2p+1$, (b)
+$W(m,h-1)\le W(m,h)$ for $1\le h\le p$, and (c) $W(m,0)<W(m,1)$ if $m\ge1$. Part (a) follows from the reflection $h\mapsto2p+1-h$. For
+$m=0$ part (b) is clear. Suppose that (b) is true for some $m$, and let $1\le h\le p$. By \eqref{eq:walks} we have
+\[
+  W(m+1,h)-W(m+1,h-1)=\bigl(W(m,h-1)-W(m,h-2)\bigr)+\bigl(W(m,h+1)-W(m,h)\bigr).
+\]
+The first difference on the right side is nonnegative by (b), and for $h=1$ it is $W(m,0)>0$. The second one is nonnegative by
+(b) if $h<p$, and it is $0$ by (a) if $h=p$. This proves (b) and (c) for $m+1$.
+
+Now fix $k$ with $1\le k\le n-1$, and let $f(h)=W(k-1,h)\,W(n-1-k,h)$. All these numbers are positive. By (a) and (b) we have
+$f(h)\ge f(h')$ whenever $h$ is at most as far from the middle $p+\frac12$ as $h'$. By (c) we have $f(0)<f(1)$, because $n\ge3$ and
+so the numbers $k-1$ and $n-1-k$ are not both $0$. We claim that for $p\le t\le2p-1$
+\begin{equation}\label{eq:claim}
+  \sum_{h>t}f(h)<\sum_{h\le t}f(h),
+\end{equation}
+where both sums run only over vertices $h$ for which $h-t$ is even. On the left side we have $h=t+2+2i$ with $i\ge0$ and
+$2i\le2p-1-t$. We compare $f(t+2+2i)$ with $f(t-2i)$. Here $t-2i\ge2t-2p+1\ge1$, so the second number occurs on the right side. The
+distance of $t+2+2i$ from $p+\frac12$ is $t-p+2i+\frac32$, and the distance of $t-2i$ from $p+\frac12$ is at most
+$t-p+2i+\frac12$. So $f(t+2+2i)\le f(t-2i)$, and the left side of \eqref{eq:claim} is at most as large as the right side. If $t$ is
+even, then the term $f(0)>0$ on the right side was not used in these comparisons, so the inequality is strict. If $t$ is odd, then
+the term $f(1)>0$ on the right side was not used, unless $t-2i=1$ for one of the numbers $i$. In this case $1\ge2t-2p+1$, so $t=p$,
+and $f(1)$ was compared with $f(2p+1)=f(0)<f(1)$. So the inequality is strict in all cases.
+
+Let $(k,t)\in P$. If $t\ge p$, then the left side of \eqref{eq:claim} is the number of order ideals that contain $(k,t)$, and the
+right side is the number of all others. So $(k,t)$ lies in less than half of the order ideals. If $t\le p-1$, let $t'=2p-1-t$, so that
+$p\le t'\le2p-1$. The reflection $h\mapsto2p+1-h$ maps the vertices $h>t$ for which $h-t$ is even to the vertices $h\le t'$ for which
+$h-t'$ is even. So by (a) the number of order ideals that contain $(k,t)$ is now the right side of \eqref{eq:claim} for $t'$ in place of
+$t$, and the number of all others is the left side. Hence $(k,t)$ lies in more than half of the order ideals. \qed
+
+\section{Other heaps}\label{sec:other}
+
+Reiner and Tenner \cite[Definition 3.1]{RT} say that a map $\varphi$ from a finite poset $Q$ onto itself is a \emph{horizontal
+folding symmetry} if it reverses the order, $\varphi^2$ is the identity, and there is an order ideal $I$ with $I\cup\varphi(I)=Q$
+such that $x\le\varphi(x)$ for all $x\in I$ and no two different elements of $I\cap\varphi(I)$ are comparable. The elements of
+$\varphi(I)$ lie \emph{weakly above the fold}, those of $I$ \emph{weakly below the fold}, and those of $I\cap\varphi(I)$ \emph{on the
+fold}. The shares of the elements weakly above the fold are at most $\frac12$, with equality only on the fold
+\cite[Corollary 3.4]{RT}. Lemma~\ref{lem:direction} extends this to parts of $Q$.
+
+\begin{proposition}\label{prop:other}
+Let $Q$ be a finite poset with a horizontal folding symmetry, let $R\subset Q$ contain with every element all larger ones, and let
+$x\in Q\setminus R$ lie weakly above the fold of $Q$. Then $\pi_{Q\setminus R}(x)\le\frac12$, and equality is possible only if $x$ lies
+on the fold and no element of $R$ is larger than $x$. The same is true if we replace larger by smaller, above by below, and $\le$ by
+$\ge$.
+\end{proposition}
+
+\begin{proof}
+We remove the elements of $R$ one after the other, each time a maximal one among those that are left. It is also maximal in the whole
+remaining poset, because all elements larger than an element of $R$ are in $R$. By Lemma~\ref{lem:direction}(a) the share of $x$ never
+grows, and it becomes smaller when an element larger than $x$ is removed. At the beginning it is at most $\frac12$, with equality only on
+the fold. The last sentence is the first statement for the reversed order.
+\end{proof}
+
+So a completion at the top gives the direction of the majority for the pairs that belong to letters weakly above its fold, and a
+completion at the bottom for those weakly below its fold. Neither of them says anything about the other side. For example, the heap for
+$n=3$ and $p=1$ is a chain $x_1<x_2$, and the shares of $x_1$ and $x_2$ are $\frac23$ and $\frac13$. With three more elements at the top we
+get a chain with five elements and the fold at the third one. Both $x_1$ and $x_2$ lie below this fold, but only one of the two shares is
+larger than $\frac12$. This is why the proof of Proposition~\ref{prop:heap} needs both completions. The one at the top has its fold at the
+height $p$, the one at the bottom has its fold at the height $p-1$, and only together they decide all elements.
+
+The words $(\codd\ceven)^q\codd$ with $q\ge1$ and $2q+2\le n$, followed by some, but not all, of the letters of $\ceven$, are another
+example. With the missing letters and a factor $\codd$ at the end, the fold is at the height $q+1$, and every letter on it is smaller than
+an added one. With the additional letters once more at the beginning, the fold is at the height $q$. So only pairs that belong to letters of
+height $q$ can be ties. For $n\le10$ our second program finds no ties at all.
+
+The question of Reiner and Tenner on the higher Bruhat order $B(n,2)$ \cite[Question 6.1]{RT} stays open: how are the majority relations
+of two domains related if the commutation classes differ by one step in which $s_ks_{k+1}s_k$ is replaced by $s_{k+1}s_ks_{k+1}$? Such a
+step changes a heap in its interior, and our lemmas only compare heaps that differ at the top or at the bottom.
+
+\section{Programs}
+
+Two programs accompany this paper as ancillary files. They are written in Python, need no other packages, share no code, and run for less
+than a minute each. The proofs do not use them. The program \file{verify.py} works directly with the definitions. For $3\le n\le14$ and
+$1\le p\le n/2$ it finds all rankings in $D_{n,p}$, counts the votes, and compares the majority relation with $u$. The program
+\file{second\_check.py} compares Theorem~\ref{thm:tally} with a direct count for $n\le11$, checks Proposition~\ref{prop:heap} with the
+numbers in \eqref{eq:tally} for $n\le60$, and tests the lemmas, Proposition~\ref{prop:other} and the words in Section~\ref{sec:other}.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AE}
+D. Akello-Egwell, C. Leedham-Green, A. Litterick, K. Markstr\"om, and S. Riis, Condorcet domains on at most seven alternatives,
+\emph{Math. Social Sci.} \textbf{133} (2025), 23-33. \href{https://arxiv.org/abs/2306.15993}{arXiv:2306.15993}.
+
+\bibitem{DKK}
+V. I. Danilov, A. V. Karzanov, and G. Koshevoy, Condorcet domains of tiling type, \emph{Discrete Appl. Math.} \textbf{160} (2012),
+933-940. \href{https://arxiv.org/abs/1011.2888}{arXiv:1011.2888}.
+
+\bibitem{Fishburn}
+P. Fishburn, Acyclic sets of linear orders, \emph{Soc. Choice Welf.} \textbf{14} (1997), 113-124.
+\href{https://doi.org/10.1007/s003550050055}{doi:10.1007/s003550050055}.
+
+\bibitem{FKG}
+C. M. Fortuin, P. W. Kasteleyn, and J. Ginibre, Correlation inequalities on some partially ordered sets, \emph{Comm. Math. Phys.}
+\textbf{22} (1971), 89-103. \href{https://doi.org/10.1007/BF01651330}{doi:10.1007/BF01651330}.
+
+\bibitem{GR}
+\'A. Galambos and V. Reiner, Acyclic sets of linear orders via the Bruhat orders, \emph{Soc. Choice Welf.} \textbf{30} (2008),
+245-264. \href{https://doi.org/10.1007/s00355-007-0228-1}{doi:10.1007/s00355-007-0228-1}.
+
+\bibitem{Harris}
+T. E. Harris, A lower bound for the critical probability in a certain percolation process, \emph{Proc. Cambridge Philos. Soc.}
+\textbf{56} (1960), 13-20. \href{https://doi.org/10.1017/S0305004100034241}{doi:10.1017/S0305004100034241}.
+
+\bibitem{Kleitman}
+D. J. Kleitman, Families of non-disjoint subsets, \emph{J. Combin. Theory} \textbf{1} (1966), 153-155.
+\href{https://doi.org/10.1016/S0021-9800(66)80012-1}{doi:10.1016/S0021-9800(66)80012-1}.
+
+\bibitem{LL}
+J.-P. Labb\'e and C. E. M. C. Lange, Cambrian acyclic domains: counting $c$-singletons, \emph{Order} \textbf{37} (2020), 571-603.
+\href{https://arxiv.org/abs/1802.07978}{arXiv:1802.07978}.
+
+\bibitem{PS}
+C. Puppe and A. Slinko, Condorcet domains, median graphs and the single-crossing property, \emph{Econom. Theory} \textbf{67} (2019),
+285-318. \href{https://arxiv.org/abs/1507.08219}{arXiv:1507.08219}.
+
+\bibitem{RT}
+V. Reiner and B. E. Tenner, Majority relations for Condorcet domains of tiling type, preprint, version 1, 23 September 2025.
+\href{https://arxiv.org/abs/2509.19614v1}{arXiv:2509.19614v1}.
+
+\end{thebibliography}
+
+\end{document}

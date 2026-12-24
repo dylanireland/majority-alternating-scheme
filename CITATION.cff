@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The majority relation of Fishburn's alternating scheme: proof of a conjecture of Reiner and Tenner"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Reiner and Tenner conjectured in 2025 which ranking the majority produces when every ranking in a certain
+  Condorcet domain gets one vote. The domains belong to the words (c_odd c_even)^p in the symmetric group S_n
+  with p at most n/2. Fishburn's alternating scheme for an even number n of candidates is one of them. This
+  repository has a paper that proves the conjecture for all n >= 3 and gives a formula for the number of votes
+  for every pair of candidates, and two programs that check the results for small n. Not peer reviewed. The
+  programs are under the MIT License. The paper and the text are under the Creative Commons Attribution 4.0
+  International License (CC BY 4.0).
+keywords:
+  - Condorcet domain
+  - majority relation
+  - alternating scheme
+  - heap
+  - order ideal
