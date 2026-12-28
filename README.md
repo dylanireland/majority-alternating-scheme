@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10451](https://hexagonmath.org/2612.10451).
 
 Majority voting can run in circles. There are sets of rankings for which this never happens, no matter who votes
 for what. If every ranking in such a set gets exactly one vote, which ranking does the majority produce? In 2025
