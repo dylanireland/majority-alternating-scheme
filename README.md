@@ -72,7 +72,7 @@ compares the result with the ranking at half time. It uses nothing from the proo
     python3 second_check.py
 
 This takes less than half a minute, shares no code with the first program, and checks the steps of the proofs and
-the formula. Both programs run on GitHub after every change. They cover only small cases. That the statement holds
+the formula. They cover only small cases. That the statement holds
 for every n rests on the proofs, which do not use them.
 
 ## Earlier work
